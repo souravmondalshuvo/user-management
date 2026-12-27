@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Sign up' }) %>
+<div class="row justify-content-center">
+  <div class="col-sm-9 col-md-7 col-lg-5">
+    <h1 class="h3 mb-4">Sign up</h1>
+    <form method="post" action="/register">
+      <div class="form-floating mb-3">
+        <input class="form-control" id="name" name="name" value="<%= name %>" placeholder="Name" maxlength="100" autocomplete="name" required>
+        <label for="name">Name</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input class="form-control" id="email" name="email" type="email" value="<%= email %>" placeholder="E-mail" autocomplete="username" required>
+        <label for="email">E-mail</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input class="form-control" id="password" name="password" type="password" placeholder="Password" autocomplete="new-password" required>
+        <label for="password">Password</label>
+      </div>
+      <button class="btn btn-primary w-100">Sign up</button>
+    </form>
+    <p class="mt-4">Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</div>
+<%- include('partials/footer') %>
