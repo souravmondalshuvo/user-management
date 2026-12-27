@@ -42,8 +42,8 @@ Fill in `.env` before the last command, then open http://localhost:3000.
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `SESSION_SECRET` | Long random text that signs the session cookie |
-| `BREVO_API_KEY` | [Brevo](https://www.brevo.com) key for sending e-mail. Without it, the link is printed in the server log |
-| `MAIL_FROM` | Sender address confirmed in Brevo |
+| `RESEND_API_KEY` | [Resend](https://resend.com) key for sending e-mail. Without it, the link is printed in the server log |
+| `MAIL_FROM` | Sender address on a domain verified in Resend |
 
 `npm test` runs the tests on a temporary PostgreSQL that it starts itself.
 
