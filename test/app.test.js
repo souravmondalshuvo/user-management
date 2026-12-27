@@ -24,7 +24,7 @@ before(async () => {
   process.env.DATABASE_URL = `postgres://test:test@localhost:${DB_PORT}/postgres`;
   process.env.SESSION_SECRET = 'test';
   process.env.PORT = '0';
-  delete process.env.BREVO_API_KEY;
+  delete process.env.RESEND_API_KEY;
   ({ sequelize, User } = await import('../user.js'));
   ({ server } = await import('../server.js'));
   base = `http://localhost:${server.address().port}`;
