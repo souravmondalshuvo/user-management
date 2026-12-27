@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> · User Management</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
 </head>
 <body>
   <nav class="navbar bg-body-tertiary border-bottom">
     <div class="container">
-      <a class="navbar-brand" href="/"><i class="bi bi-people me-2" aria-hidden="true"></i>User Management</a>
+      <a class="navbar-brand" href="/"><img class="me-2" src="/logo.svg" width="28" height="28" alt="">User Management</a>
       <% if (locals.currentUser) { %>
         <form class="d-flex align-items-center gap-3" method="post" action="/logout">
           <span class="text-truncate" style="max-width: 10rem"><%= currentUser.name %></span>
