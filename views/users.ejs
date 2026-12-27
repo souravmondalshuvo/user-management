@@ -1,0 +1,59 @@
+<%- include('partials/header', { title: 'Users' }) %>
+<form method="post">
+  <div class="btn-toolbar gap-2 p-2 bg-body-tertiary border" role="toolbar" aria-label="Actions on users">
+    <span data-bs-toggle="tooltip" title="Block selected users">
+      <button class="btn btn-outline-primary" formaction="/users/block" data-needs-selection disabled>
+        <i class="bi bi-lock-fill" aria-hidden="true"></i> Block
+      </button>
+    </span>
+    <span data-bs-toggle="tooltip" title="Unblock selected users">
+      <button class="btn btn-outline-primary" formaction="/users/unblock" aria-label="Unblock" data-needs-selection disabled>
+        <i class="bi bi-unlock-fill" aria-hidden="true"></i>
+      </button>
+    </span>
+    <span data-bs-toggle="tooltip" title="Delete selected users">
+      <button class="btn btn-outline-danger" formaction="/users/delete" aria-label="Delete" data-needs-selection disabled>
+        <i class="bi bi-trash-fill" aria-hidden="true"></i>
+      </button>
+    </span>
+    <span data-bs-toggle="tooltip" title="Delete all unverified users">
+      <button class="btn btn-outline-danger" formaction="/users/delete-unverified" aria-label="Delete all unverified"
+        <%= users.some((user) => user.status === 'Unverified') ? '' : 'disabled' %>>
+        <i class="bi bi-person-x-fill" aria-hidden="true"></i>
+      </button>
+    </span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle text-nowrap">
+      <thead>
+        <tr>
+          <th scope="col"><input class="form-check-input" id="selectAll" type="checkbox" aria-label="Select all users"></th>
+          <th scope="col">Name</th>
+          <th scope="col">E-mail</th>
+          <th scope="col">Status</th>
+          <th scope="col">Last login <i class="bi bi-arrow-down" aria-hidden="true"></i></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const user of users) { %>
+          <tr class="<%= user.isBlocked ? 'table-secondary' : '' %>">
+            <td><input class="form-check-input" name="ids" type="checkbox" value="<%= user.id %>" aria-label="Select <%= user.name %>"></td>
+            <td class="<%= user.isBlocked ? 'text-decoration-line-through' : '' %>"><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.status %></td>
+            <td>
+              <% if (user.lastLoginAt) { %>
+                <time datetime="<%= user.lastLoginAt.toISOString() %>" data-bs-toggle="tooltip"><%= timeAgo(user.lastLoginAt) %></time>
+              <% } else { %>
+                Never
+              <% } %>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</form>
+<script type="module" src="/users.js"></script>
+<%- include('partials/footer') %>
